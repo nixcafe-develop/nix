@@ -4,6 +4,9 @@
   system,
   ...
 }:
+let
+  gitHooks = inputs.self.checks.${system}.git-hooks;
+in
 pkgs.mkShell {
   packages = with pkgs; [
     nixfmt
@@ -11,8 +14,6 @@ pkgs.mkShell {
     statix
   ];
 
-  shellHook = ''
-    ${inputs.self.checks.${system}.git-hooks.shellHook}
-  '';
-  buildInputs = inputs.self.checks.${system}.git-hooks.enabledPackages;
+  inherit (gitHooks) shellHook;
+  buildInputs = gitHooks.enabledPackages;
 }
