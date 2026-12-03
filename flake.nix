@@ -14,13 +14,10 @@
     inputs.purr.lib.mkFlake {
       inherit inputs;
       src = ./develop;
-
-      nixpkgsConfig = {
-        allowUnfree = true;
-      };
-
-      outputsBuilder = { pkgs, ... }: {
-        formatter = pkgs.nixfmt;
-      };
+      outputsBuilder =
+        { pkgs, ... }:
+        {
+          formatter = pkgs.nixfmt-tree;
+        };
     };
 }
